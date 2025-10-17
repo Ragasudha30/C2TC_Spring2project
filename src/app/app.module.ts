@@ -1,17 +1,21 @@
 import { NgModule } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
-import{HttpClientModule} from '@angular/common/http';
+import { FormsModule } from '@angular/forms'; // Required for template-driven forms
+import { HttpClientModule } from '@angular/common/http';
+
 import { AppComponent } from './app.component';
+import { PlacementService } from './placement.service';
 
 @NgModule({
   declarations: [
     AppComponent
   ],
   imports: [
-    BrowserModule, FormsModule, HttpClientModule
+    BrowserModule,
+    FormsModule,        // <-- Add this
+    HttpClientModule
   ],
-  providers: [],
+  providers: [PlacementService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

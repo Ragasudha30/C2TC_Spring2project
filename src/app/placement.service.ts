@@ -5,23 +5,23 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class PlacementService {
-  API = "http://localhost:8080";
+  API = "http://localhost:8082/placement";
+
+  constructor(private http: HttpClient) {}
 
   public registerPlacement(placementData: any) {
-    return this.http.post(`${this.API}/placement`, placementData);
+    return this.http.post(`${this.API}`, placementData);
   }
 
   public getPlacements() {
-    return this.http.get(`${this.API}/placement`);
+    return this.http.get(`${this.API}`);
   }
 
   public deletePlacement(placementId: any) {
-    return this.http.delete(`${this.API}/placement/${placementId}`);
+    return this.http.delete(`${this.API}/${placementId}`);
   }
 
   public updatePlacement(placement: any) {
-    return this.http.put(`${this.API}/placement/${placement.id}`, placement);
+    return this.http.put(`${this.API}/${placement.id}`, placement);
   }
-
-  constructor(private http: HttpClient) { }
 }

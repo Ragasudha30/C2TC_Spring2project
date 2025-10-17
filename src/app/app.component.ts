@@ -14,66 +14,81 @@ export class AppComponent {
     this.getPlacementDetails();
   }
 
+  // Array to store placement details
+  placementDetails = null as any;
+
+  // Object to hold the placement being updated
+  placementToUpdate = {
+    id: null as any,
+    studentName: '',
+    companyName: '',
+    role: '',
+    packageOffered: '',
+    placementDate: '',
+    location: '',
+    contactEmail: ''
+  };
+
+  // Register new placement
   register(registerForm: NgForm) {
+    if (registerForm.invalid) return;
+
     this.placementService.registerPlacement(registerForm.value).subscribe(
       (resp: any) => {
-        console.log(resp);
+        console.log('Created:', resp);
         registerForm.reset();
         this.getPlacementDetails();
       },
       (err: any) => {
-        console.log(err);
+        console.error(err);
       }
     );
   }
 
+  // Get all placements
   getPlacementDetails() {
     this.placementService.getPlacements().subscribe(
       (resp) => {
-        console.log(resp);
+        console.log('Placements:', resp);
         this.placementDetails = resp;
       },
       (err) => {
-        console.log(err);
+        console.error(err);
       }
     );
   }
 
-  placementDetails = null as any;
-
+  // Delete placement
   deletePlacement(placement: any) {
     this.placementService.deletePlacement(placement.id).subscribe(
       (resp) => {
-        console.log(resp);
+        console.log('Deleted:', resp);
         this.getPlacementDetails();
       },
       (err) => {
-        console.log(err);
+        console.error(err);
       }
     );
   }
 
-  placementToUpdate = {
-    id: null as any,
-    companyName: "",
-    position: "",
-    location: "",
-    salaryPackage: "",
-    driveDate: ""
-  };
-
+  // Load placement data into modal for editing
   edit(placement: any) {
     this.placementToUpdate = { ...placement };
   }
 
+  // Update placement
   updatePlacement() {
     this.placementService.updatePlacement(this.placementToUpdate).subscribe(
       (resp) => {
-        console.log(resp);
+        console.log('Updated:', resp);
         this.getPlacementDetails();
+
+        // Close modal after update
+        const closeBtn = document.querySelector('#exampleModal .btn-close') as HTMLElement;
+        closeBtn?.click();
       },
       (err) => {
-        console.log(err);
+        console.error(err);
       }
     );
   }
