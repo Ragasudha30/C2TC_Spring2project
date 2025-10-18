@@ -1,1 +1,28 @@
-/* You can add global styles to this file, and also import other style files */
+/* 🌈 Global Page Background + Font */
+body {
+  background: linear-gradient(120deg, #a8edea, #fed6e3);
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* 🌈 Table Look (global style so it applies everywhere) */
+.table {
+  background: #ffffff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.table th {
+  background: linear-gradient(90deg, #0bab64, #3bb78f);
+  color: white;
+  text-align: center;
+}
+
+.table td {
+  text-align: center;
+  vertical-align: middle;
+}
+

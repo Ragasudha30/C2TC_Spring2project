@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { NgForm } from '@angular/forms';
-import { PlacementService } from './placement.service';
+import { PlacementService } from './placement.service'; // ❌ Removed Placement import
 
 @Component({
   selector: 'app-root',
@@ -10,86 +10,87 @@ import { PlacementService } from './placement.service';
 export class AppComponent {
   title = 'placement-module';
 
-  constructor(private placementService: PlacementService) {
-    this.getPlacementDetails();
-  }
+  // Table data
+  placementDetails: any[] = []; // ✅ changed Placement[] to any[]
 
-  // Array to store placement details
-  placementDetails = null as any;
-
-  // Object to hold the placement being updated
-  placementToUpdate = {
-    id: null as any,
+  // Object for modal editing
+  placementToUpdate: any = {
+    id: null,
     studentName: '',
     companyName: '',
     role: '',
-    packageOffered: '',
+    packageOffered: 0,
     placementDate: '',
     location: '',
     contactEmail: ''
   };
 
-  // Register new placement
+  constructor(private placementService: PlacementService) {
+    this.getPlacementDetails();
+  }
+
+  // ✅ Get all placements
+  getPlacementDetails() {
+    this.placementService.getPlacements().subscribe( // 🔄 changed getAllPlacements() → getPlacements()
+      (resp: any) => {
+        console.log('Placements:', resp);
+        this.placementDetails = resp;
+      },
+      (err: any) => console.error(err)
+    );
+  }
+
+  // ✅ Register new placement
   register(registerForm: NgForm) {
     if (registerForm.invalid) return;
 
-    this.placementService.registerPlacement(registerForm.value).subscribe(
+    const formData = { 
+      ...registerForm.value, 
+      packageOffered: Number(registerForm.value.packageOffered) 
+    };
+
+    this.placementService.registerPlacement(formData).subscribe( // 🔄 changed createPlacement() → registerPlacement()
       (resp: any) => {
         console.log('Created:', resp);
         registerForm.reset();
         this.getPlacementDetails();
       },
-      (err: any) => {
-        console.error(err);
-      }
+      (err: any) => console.error(err)
     );
   }
 
-  // Get all placements
-  getPlacementDetails() {
-    this.placementService.getPlacements().subscribe(
-      (resp) => {
-        console.log('Placements:', resp);
-        this.placementDetails = resp;
-      },
-      (err) => {
-        console.error(err);
-      }
-    );
-  }
-
-  // Delete placement
-  deletePlacement(placement: any) {
-    this.placementService.deletePlacement(placement.id).subscribe(
-      (resp) => {
-        console.log('Deleted:', resp);
-        this.getPlacementDetails();
-      },
-      (err) => {
-        console.error(err);
-      }
-    );
-  }
-
-  // Load placement data into modal for editing
+  // Load placement into modal for editing
   edit(placement: any) {
     this.placementToUpdate = { ...placement };
   }
 
-  // Update placement
+  // ✅ Update placement
   updatePlacement() {
-    this.placementService.updatePlacement(this.placementToUpdate).subscribe(
-      (resp) => {
+    if (!this.placementToUpdate.id) return;
+
+    this.placementService.updatePlacement(this.placementToUpdate).subscribe( // 🔄 removed extra id argument
+      (resp: any) => {
         console.log('Updated:', resp);
         this.getPlacementDetails();
 
-        // Close modal after update
+        // Close modal
         const closeBtn = document.querySelector('#exampleModal .btn-close') as HTMLElement;
         closeBtn?.click();
       },
-      (err) => {
-        console.error(err);
-      }
+      (err: any) => console.error(err)
+    );
+  }
+
+  // ✅ Delete placement
+  deletePlacement(placement: any) {
+    if (!placement.id) return;
+
+    this.placementService.deletePlacement(placement.id).subscribe(
+      () => {
+        console.log('Deleted:', placement.id);
+        this.getPlacementDetails();
+      },
+      (err: any) => console.error(err)
     );
   }
 }
